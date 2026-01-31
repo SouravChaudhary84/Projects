@@ -1,0 +1,219 @@
+@import url("https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&display=swap");
+
+:root {
+  --primary-color: #47185c;
+  --primary-dark: #14001d;
+  --text-color: #333;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-family: "Open Sans", sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #47185c, #14001d);
+  color: var(--text-color);
+  min-height: 100vh;
+}
+
+/* Main container */
+.container {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  max-width: 600px;
+  margin: 40px auto 0;
+  padding: 24px 28px;
+  border-radius: 16px;
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  outline: 3px solid rgba(255, 255, 255, 0.2);
+  outline-offset: -8px;
+  box-shadow: 0 8px 24px rgba(71, 24, 92, 0.18),
+    0 1.5px 4px rgba(20, 0, 29, 0.12),
+    0 0.5px 1px rgba(0, 0, 0, 0.08);
+}
+
+.title-container {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.title-container h2 {
+  font-size: clamp(20px, 5vw, 30px);
+  color: white;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.title-container p {
+  font-size: 15px;
+  margin-top: 10px;
+  color: #ddd;
+  letter-spacing: 5px;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* Input styles */
+.input-container {
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+#text-input {
+  height: 50px;
+  margin-bottom: 10px;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+#generate-btn {
+  padding: 10px;
+  background-color: var(--primary-color);
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin-top: 10px;
+  box-shadow: 0 4px 8px rgba(71, 24, 92, 0.2),
+    0 1px 3px rgba(20, 0, 29, 0.12);
+  transition: all 0.3s ease;
+}
+
+#generate-btn:hover {
+  background-color: var(--primary-dark);
+  letter-spacing: 5px;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* QR Container */
+.qr-container {
+  opacity: 0;
+  transform: scale(0.95);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 20px auto;
+  width: 100%;
+  max-width: 300px;
+  border-radius: 8px;
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 4px 8px rgba(71, 24, 92, 0.2),
+    0 1px 3px rgba(20, 0, 29, 0.12);
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  text-align: center;
+  overflow: hidden;
+  display: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.qr-container.show {
+  display: flex;
+  opacity: 1;
+  transform: scale(1);
+  padding: 20px;
+  max-height: 400px;
+}
+
+.qr-container:hover {
+  transform: scale(1.02);
+}
+
+.qr-container img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(71, 24, 92, 0.2),
+    0 1px 3px rgba(20, 0, 29, 0.12);
+  transition: transform 0.3s ease;
+  cursor: pointer;
+}
+
+.qr-container img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 12px rgba(71, 24, 92, 0.3),
+    0 2px 4px rgba(20, 0, 29, 0.15);
+}
+
+.qr-code {
+  width: 200px;
+  height: 200px;
+  border-radius: 8px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .container {
+    padding: 20px;
+    margin: 20px 16px;
+  }
+
+  .title-container h2 {
+    font-size: 24px;
+  }
+
+  .title-container p {
+    font-size: 14px;
+    letter-spacing: 2px;
+  }
+
+  #text-input,
+  #generate-btn {
+    font-size: 14px;
+    padding: 10px;
+  }
+
+  .qr-container {
+    padding: 16px;
+    max-width: 90%;
+  }
+
+  .qr-code {
+    width: 160px;
+    height: 160px;
+  }
+}
+
+@media (max-width: 480px) {
+  .title-container h2 {
+    font-size: 20px;
+  }
+
+  .title-container p {
+    font-size: 12px;
+    letter-spacing: 1.5px;
+  }
+
+  #text-input,
+  #generate-btn {
+    font-size: 13px;
+    padding: 8px;
+  }
+
+  .qr-code {
+    width: 140px;
+    height: 140px;
+  }
+}

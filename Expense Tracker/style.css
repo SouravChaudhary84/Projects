@@ -1,0 +1,288 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap");
+
+:root {
+  --primary: #3a3a3a;
+  --primary-dark: #302d2d;
+  --green: #008104;
+  --green-dark: #006603; /* hover color */
+  --red: #ff0000;
+  --red-dark: #cc0000; /* hover color */
+}
+
+/* Global Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  font-family: "Roboto", sans-serif;
+  background-color: var(--primary);
+  color: white;
+  height: 100%;
+  line-height: 1.5;
+}
+
+/* Layout */
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  min-height: 100vh;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* Card */
+.box {
+  background-color: var(--primary-dark);
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  width: 100%;
+  max-width: 450px;
+}
+
+/* Header */
+#upper-section {
+  padding: 20px;
+  text-align: center;
+}
+
+#upper-section h1 {
+  font-size: 2rem;
+  margin-bottom: 15px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+}
+
+#total-expense {
+  display: block;
+  font-size: 1.5rem;
+  margin-bottom: 8px;
+  letter-spacing: 1px;
+}
+
+#balance {
+  font-size: 1rem;
+  letter-spacing: 1px;
+}
+
+/* Transactions */
+.transaction-container {
+  padding: 10px;
+}
+
+.transaction-container h2 {
+  font-size: 1.2rem;
+  text-align: center;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+}
+
+/* Expense List */
+.expenses {
+  margin-top: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.expense {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background-color: white;
+  color: black;
+  padding: 8px 12px;
+  border-radius: 5px;
+}
+
+.expense .left-el {
+  flex-grow: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.status {
+  min-width: 40px;
+  min-height: 40px;
+  display: grid;
+  place-items: center;
+  font-weight: bold;
+  font-size: 1.2rem;
+  border-radius: 50%;
+  color: white;
+}
+
+.status.credit {
+  background-color: var(--green);
+}
+
+.status.debit {
+  background-color: var(--red);
+}
+
+/* Action Buttons */
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.actions span {
+  cursor: pointer;
+  font-size: 18px;
+  transition: transform 0.2s;
+}
+
+.actions span:hover {
+  transform: scale(1.2);
+}
+
+/* Add Transaction Form */
+.add-transaction {
+  margin-top: 50px;
+  padding: 15px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  background-color: white;
+  color: black;
+}
+
+.add-transaction h2 {
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-align: center;
+}
+
+.form-text {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.form-text label {
+  font-weight: bold;
+  margin-bottom: 5px;
+  text-align: center;
+}
+
+.form-text input {
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 0.95rem;
+}
+
+/* Remove number input arrows */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+form {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Buttons */
+.form-btn {
+  display: flex;
+  width: 100%;
+}
+
+.form-btn button {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  color: white;
+  font-weight: 400;
+  letter-spacing: 0.1rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  font-size: 0.9rem;
+  height: 60px;
+}
+
+/* Left button (Earnings) */
+.btn-earnings {
+  background-color: var(--green);
+  border-top-left-radius: 5px;
+  border-bottom-left-radius: 5px;
+}
+
+.btn-earnings:hover {
+  background-color: var(--green-dark);
+}
+
+/* Right button (Expenses) */
+.btn-expenses {
+  background-color: var(--red);
+  border-top-right-radius: 5px;
+  border-bottom-right-radius: 5px;
+}
+
+.btn-expenses:hover {
+  background-color: var(--red-dark);
+}
+
+/* ---------------- Responsive Styles ---------------- */
+@media (max-width: 768px) {
+  #upper-section h1 {
+    font-size: 1.6rem;
+  }
+  #total-expense {
+    font-size: 1.3rem;
+  }
+  #balance {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 10px;
+  }
+  .box {
+    padding: 15px;
+  }
+  #upper-section h1 {
+    font-size: 1.4rem;
+  }
+  #total-expense {
+    font-size: 1.2rem;
+  }
+  #balance {
+    font-size: 0.85rem;
+  }
+  .form-btn {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .btn-earnings,
+  .btn-expenses {
+    border-radius: 5px;
+    width: 100%;
+    font-size: 0.95rem;
+    height: 50px;
+  }
+  .form-text input {
+    font-size: 0.9rem;
+  }
+}

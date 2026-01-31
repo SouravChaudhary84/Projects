@@ -1,0 +1,323 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700&display=swap");
+:root {
+  --primary: #393e3e;
+  --secondary: #145c72;
+  --secondary-light: #00a0d1;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 62.5%; /*after 62.5% 1rem = 10px, and as default 16px, they convert 10px in 1 rem*/
+}
+body {
+  font-size: 1.6rem;
+  font-family: "Poppins", sans-serif;
+}
+.background-img {
+  background-image: url(background.png);
+  height: 100vh;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.container {
+  width: 50%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  position: absolute;
+  top: 0;
+  left: 0;
+  gap: 4rem;
+}
+
+.box {
+  height: 50rem;
+  width: 80%;
+  background-color: var(--primary);
+  border-radius: 0.5px solid var(--secondary);
+  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+  border-radius: 3.5rem;
+}
+
+.text {
+  text-align: center;
+  color: var(--secondary-light);
+}
+
+.text h2 {
+  font-size: 5.4rem;
+  font-weight: 500;
+  line-height: 80%;
+}
+
+.text h1 {
+  font-size: 8.4rem;
+  font-weight: 600;
+  line-height: 90%;
+}
+
+.Cal-form {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 5rem;
+  padding: 5rem;
+  place-content: center;
+  place-items: center;
+}
+
+input {
+  height: 4.4rem;
+  padding: 0 2 rem;
+  border-radius: 0.4rem;
+  background-color: transparent;
+  color: white;
+  border: 0.1rem solid var(--secondary-light);
+  font-size: 1.6rem;
+  width: 100%;
+  margin: 1rem 0;
+  color: white;
+  max-width: 30rem;
+  text-align: center;
+}
+
+input:focus {
+  outline: none;
+  border: 0.1rem solid var(--secondary);
+  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+}
+
+input:focus::placeholder {
+  color: transparent; /* Hide placeholder text on focus */
+}
+
+input::placeholder {
+  color: white;
+  font-size: 1.6rem;
+  text-align: center;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none; /* Chrome, Safari, Edge, Opera */
+  margin: 0; /* Remove default margin */
+}
+
+#calculate,
+#reset {
+  height: 6rem;
+  background-color: var(--secondary);
+  color: white;
+  border-radius: 0.4rem;
+  width: 10rem;
+  font-size: 1.6rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+  font-family: "Poppins", sans-serif;
+}
+.result {
+  color: var(--secondary-light);
+  text-align: center;
+  margin-top: 2rem;
+  font-size: 2.4rem;
+}
+#calculate:hover,
+#reset:hover {
+  background-color: var(--secondary-light);
+  transform: scale(1.05);
+  box-shadow: 0 6px 6px rgba(0, 0, 0, 0.25);
+  transition: all 0.3s ease-in-out;
+  color: var(--primary);
+  font-weight: 600;
+  font-size: 1.8rem;
+}
+#calculate:active,
+#reset:active {
+  transform: scale(0.95);
+  box-shadow: 0 2px 2px rgba(0, 0, 0, 0.25);
+  transition: all 0.1s ease-in-out;
+  color: var(--secondary-light);
+  font-weight: 600;
+  font-size: 1.6rem;
+  background-color: var(--primary);
+  border: 0.1rem solid var(--secondary-light);
+  box-shadow: none;
+}
+#calculate:focus,
+#reset:focus {
+  outline: none;
+  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+}
+#calculate:focus::placeholder,
+#reset:focus::placeholder {
+  color: transparent; /* Hide placeholder text on focus */
+}
+#calculate::placeholder,
+#reset::placeholder {
+  color: white;
+  font-size: 1.6rem;
+  text-align: center;
+}
+
+/* ========== Responsive CSS ========== */
+
+/* Tablets and below */
+@media (max-width: 1024px) {
+  .container {
+    width: 80%;
+    gap: 3rem;
+  }
+
+  .box {
+    width: 100%;
+    height: auto;
+    padding: 3rem 2rem;
+  }
+
+  .text h1 {
+    font-size: 6rem;
+  }
+
+  .text h2 {
+    font-size: 4rem;
+  }
+
+  .Cal-form {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    padding: 3rem 2rem;
+  }
+
+  .btn {
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  #calculate,
+  #reset {
+    width: 100%;
+  }
+}
+
+/* Extra small devices (smartphones, max-width: 480px) */
+@media (max-width: 480px) {
+  html {
+    font-size: 50%; /* 1rem = ~8px for better scaling */
+  }
+
+  .container {
+    width: 100%;
+    padding: 1rem;
+    gap: 1.5rem;
+    height: auto;
+    position: relative;
+  }
+
+  .box {
+    width: 100%;
+    height: auto;
+    padding: 2rem 1rem;
+    border-radius: 1.5rem;
+  }
+
+  .text h1 {
+    font-size: 3.8rem;
+  }
+
+  .text h2 {
+    font-size: 2.5rem;
+  }
+
+  .Cal-form {
+    padding: 2rem 1rem;
+    gap: 2rem;
+  }
+
+  input {
+    height: 4rem;
+    font-size: 1.4rem;
+    max-width: 100%;
+  }
+
+  #calculate,
+  #reset {
+    height: 4.5rem;
+    font-size: 1.4rem;
+    width: 100%;
+  }
+
+  .result {
+    font-size: 1.6rem;
+    padding: 0 1rem;
+  }
+}
+/* Additional styles for better mobile experience */
+@media (max-width: 360px) {
+  html {
+    font-size: 45%; /* 1rem = ~6.75px for better scaling */
+  }
+
+  .text h1 {
+    font-size: 3.2rem;
+  }
+
+  .text h2 {
+    font-size: 2rem;
+  }
+
+  input {
+    height: 3.5rem;
+    font-size: 1.2rem;
+  }
+
+  #calculate,
+  #reset {
+    height: 4rem;
+    font-size: 1.2rem;
+  }
+
+  .result {
+    font-size: 1.4rem;
+    padding: 0 0.5rem;
+  }
+}
+/* Additional styles for very small screens */
+@media (max-width: 320px) {
+  html {
+    font-size: 40%; /* 1rem = ~4px for better scaling */
+  }
+
+  .text h1 {
+    font-size: 2.8rem;
+  }
+
+  .text h2 {
+    font-size: 1.8rem;
+  }
+
+  input {
+    height: 3rem;
+    font-size: 1rem;
+  }
+
+  #calculate,
+  #reset {
+    height: 3.5rem;
+    font-size: 1rem;
+  }
+
+  .result {
+    font-size: 1.2rem;
+    padding: 0;
+  }
+}

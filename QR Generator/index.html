@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QR Generator</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="title-container">
+        <h2>QR Generator</h2>
+        <p>Paste text to create a QR Code</p>
+      </div>
+
+      <form id="qr-form" class="input-container">
+        <input
+          type="text"
+          id="text-input"
+          name="qr-data"
+          placeholder="Enter text here..."
+          required
+          aria-label="Enter text to generate QR"
+        />
+        <button type="submit" id="generate-btn">Generate QR Code</button>
+      </form>
+
+      <section id="qrContainer" class="qr-container">
+        <img src="" alt="QR will appear here" id="qr-code" class="qrCode" />
+      </section>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

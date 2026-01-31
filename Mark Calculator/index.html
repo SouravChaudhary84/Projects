@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mark Calculator</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="background-img">
+      <div class="container">
+        <div class="box">
+          <form onsubmit="CalculateMarks(event)" class="Cal-form" id="CalForm">
+            <input
+              type="number"
+              id="marks"
+              name="maths"
+              min="0"
+              max="100"
+              required
+              placeholder="Enter Maths Marks"
+            />
+            <input
+              type="number"
+              id="marks"
+              name="science"
+              min="0"
+              max="100"
+              required
+              placeholder="Enter Science Marks"
+            />
+            <input
+              type="number"
+              id="marks"
+              name="english"
+              min="0"
+              max="100"
+              required
+              placeholder="Enter English Marks"
+            />
+            <input
+              type="number"
+              id="marks"
+              name="social_science"
+              min="0"
+              max="100"
+              required
+              placeholder="Enter Social Science Marks"
+            />
+            <input
+              type="number"
+              id="marks"
+              name="hindi"
+              min="0"
+              max="100"
+              required
+              placeholder="Enter Hindi Marks"
+            />
+            <input
+              type="number"
+              id="marks"
+              name="computer"
+              min="0"
+              max="100"
+              required
+              placeholder="Enter Computer Marks"
+            />
+            <button type="submit" id="calculate" class="btn">Calculate</button>
+            <button type="reset" id="reset" class="btn">Reset</button>
+          </form>
+
+        </div>
+        <div class="text">
+          <h2>Calculate Your</h2>
+          <h1>Percentage</h1>
+        </div>
+      </div>
+    </div>
+    <script src="index.js"></script>
+  </body>
+</html>
